@@ -1,6 +1,6 @@
 # Casa Bruma — Coffee Shop
 
-Casa Bruma is a small coffee shop website created as a project for Next Digital's AWS course. The page is built as a single `index.html` file with embedded CSS and JavaScript.
+Casa Bruma is a small coffee shop website created as a project for Next Digital's AWS course and intended to be hosted as a static website on AWS S3. The page is built as a single `index.html` file with embedded CSS and JavaScript.
 
 ## Website features
 
