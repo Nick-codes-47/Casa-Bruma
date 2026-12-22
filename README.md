@@ -1,19 +1,19 @@
 # Casa Bruma · tienda de demostración
 
-Tienda online de café de especialidad para la práctica final de AWS. La experiencia completa está en `index.html`, por lo que se puede publicar como un sitio estático en Amazon S3 sin instalar dependencias ni compilar el proyecto.
+Tienda de café de especialidad para la práctica final de AWS. La experiencia completa está en `index.html`, por lo que se puede publicar como un sitio estático en Amazon S3 sin instalar dependencias ni compilar el proyecto.
 
 ## Qué incluye
 
-- Catálogo con cuatro cafés, cesta y cálculo del total.
-- Creación de pedidos con número de seguimiento.
-- Consulta del pedido y actualización de su estado desde el panel de preparación.
+- Formulario para crear un pedido con nombre, correo y detalle del café solicitado.
+- Generación y presentación de un ID para cada pedido.
+- Consulta por ID y actualización del estado del pedido.
 - Diseño adaptable a móvil y escritorio.
 
 ## Probar en local
 
 Abre `index.html` en un navegador moderno. También puedes servir la carpeta con cualquier servidor estático. No se requiere `npm install`.
 
-Los pedidos se guardan en `localStorage` del navegador. Se conservan al recargar esa página en el mismo navegador, pero no se sincronizan entre dispositivos ni usuarios. El panel de preparación es una simulación sin autenticación. No hay backend, base de datos ni procesamiento de pagos; no introduzcas datos personales reales.
+Los pedidos se guardan en `localStorage` del navegador. Se conservan al recargar esa página en el mismo navegador, pero no se sincronizan entre dispositivos ni usuarios. El cambio de estado es una simulación sin autenticación. No hay backend, base de datos ni procesamiento de pagos; usa datos de prueba.
 
 ## Publicar en Amazon S3
 
