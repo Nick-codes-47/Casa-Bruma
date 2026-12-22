@@ -51,20 +51,27 @@
 <body>
   <header><div class="wrap brand"><span class="mark">cb</span> casa bruma</div></header>
   <main class="wrap">
-    <div class="eyebrow">Tienda de café · Demo</div>
+    <div class="eyebrow">Tienda de café</div>
     <h1>¿Qué necesitas hacer?</h1>
     <p class="intro">Crea un pedido de café o consulta uno que ya hayas hecho. Al terminar el pedido recibirás un ID para seguirlo.</p>
     <div class="actions">
       <button class="action" type="button" data-open="create"><span class="arrow" aria-hidden="true">↗</span><strong>Hacer pedido</strong><span>Rellena tus datos y cuéntanos qué café quieres.</span></button>
-      <button class="action" type="button" data-open="lookup"><span class="arrow" aria-hidden="true">↗</span><strong>Consultar pedido</strong><span>Busca por el ID y actualiza su estado de demo.</span></button>
+      <button class="action" type="button" data-open="lookup"><span class="arrow" aria-hidden="true">↗</span><strong>Consultar pedido</strong><span>Busca por el ID y actualiza su estado.</span></button>
+      <button class="action" type="button" data-open="catalog"><span class="arrow" aria-hidden="true">↗</span><strong>Ver catálogo</strong><span>Consulta los cafés disponibles y sus precios.</span></button>
     </div>
+
+    <section class="panel" id="catalog-panel" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">Catálogo de café</h2><p class="help">Selección de ejemplo · bolsas de 250 g</p>
+      <div id="catalog-list"></div>
+    </section>
 
     <section class="panel" id="create-panel" aria-labelledby="create-title">
       <h2 id="create-title">Nuevo pedido</h2><p class="help">Completa los datos para registrar tu pedido.</p>
       <form id="create-form">
         <label for="customer">Tu nombre</label><input id="customer" name="customer" autocomplete="name" required maxlength="80" placeholder="Nombre y apellido">
         <label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="nombre@ejemplo.com">
-        <label for="order-details">¿Qué te gustaría pedir?</label><textarea id="order-details" name="details" required maxlength="500" placeholder="Por ejemplo: 2 bolsas de café de Colombia, molido para cafetera... "></textarea>
+        <label for="product">Café del catálogo</label><select id="product" name="product" required><option value="">Selecciona un café</option></select>
+        <label for="quantity">Cantidad de bolsas (250 g)</label><input id="quantity" name="quantity" type="number" min="1" max="20" value="1" required>
         <button class="button" type="submit">Crear pedido</button>
       </form>
       <div class="result" id="created-result" aria-live="polite"></div>
@@ -75,13 +82,20 @@
       <form id="lookup-form"><div class="lookup-row"><div class="lookup-field"><label for="lookup-id">ID del pedido</label><input id="lookup-id" required autocomplete="off" placeholder="Ej. CB-482731"></div><button class="button" type="submit">Buscar pedido</button></div></form>
       <div class="result" id="lookup-result" aria-live="polite"></div>
     </section>
-    <div class="demo">Esta es una demostración académica: los pedidos se guardan en este navegador. El estado se puede cambiar para probar el flujo; no hay pagos ni backend.</div>
+    <div class="demo">Los pedidos se guardan en este navegador. El estado puede actualizarse desde la consulta del pedido.</div>
   </main>
   <footer><div class="wrap">Casa Bruma · Proyecto de demostración AWS</div></footer>
   <script>
     (() => {
       const STORAGE_KEY = 'casaBrumaOrders';
       const statuses = { received: 'Recibido', preparing: 'Preparando', shipped: 'En camino', delivered: 'Entregado' };
+      const products = [
+        { id: 'oaxaca', name: 'Sierra de Oaxaca', origin: 'México · chocolate y naranja', price: 14.5 },
+        { id: 'cocora', name: 'Valle de Cocora', origin: 'Colombia · caramelo y fruta', price: 16 },
+        { id: 'nyeri', name: 'Bosque de Nyeri', origin: 'Kenia · frutos rojos y miel', price: 17.5 },
+        { id: 'verde', name: 'Isla Verde', origin: 'Brasil · avellana y cacao', price: 13 }
+      ];
+      const money = value => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(value);
       const $ = id => document.getElementById(id);
       function getOrders() {
         try { const orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); return Array.isArray(orders) ? orders : []; }
@@ -94,9 +108,11 @@
         $(`${name}-panel`).scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
       document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => openPanel(button.dataset.open)));
+      $('catalog-list').innerHTML = products.map(product => `<div class="card" style="margin-top:10px"><div class="status-row"><strong>${product.name}</strong><strong>${money(product.price)}</strong></div><p class="message">${product.origin} · Bolsa de 250 g</p></div>`).join('');
+      $('product').innerHTML += products.map(product => `<option value="${product.id}">${product.name} — ${money(product.price)}</option>`).join('');
       function showOrder(order, target) {
         const statusOptions = Object.entries(statuses).map(([key, label]) => `<option value="${key}" ${order.status === key ? 'selected' : ''}>${label}</option>`).join('');
-        target.innerHTML = `<div class="card"><div class="status-row"><span class="order-id">Pedido ${order.id}</span><select data-order-status="${order.id}" aria-label="Cambiar estado del pedido">${statusOptions}</select></div><p><strong>${escapeText(order.customer)}</strong> · ${escapeText(order.email)}</p><p>${escapeText(order.details)}</p><p class="message">Creado: ${new Date(order.createdAt).toLocaleString('es-ES')}</p><p class="message">El selector permite cambiar el estado de este pedido de demostración.</p></div>`;
+        target.innerHTML = `<div class="card"><div class="status-row"><span class="order-id">Pedido ${order.id}</span><select data-order-status="${order.id}" aria-label="Cambiar estado del pedido">${statusOptions}</select></div><p><strong>${escapeText(order.customer)}</strong> · ${escapeText(order.email)}</p><p>${escapeText(order.details)}</p><p class="message">Creado: ${new Date(order.createdAt).toLocaleString('es-ES')}</p></div>`;
       }
       function escapeText(text) { const div = document.createElement('div'); div.textContent = text; return div.innerHTML; }
       $('create-form').addEventListener('submit', event => {
@@ -104,7 +120,9 @@
         const form = new FormData(event.currentTarget);
         const orders = getOrders(); let id;
         do { id = `CB-${Math.floor(100000 + Math.random() * 900000)}`; } while (orders.some(order => order.id === id));
-        const order = { id, customer: String(form.get('customer')).trim(), email: String(form.get('email')).trim(), details: String(form.get('details')).trim(), status: 'received', createdAt: new Date().toISOString() };
+        const product = products.find(item => item.id === form.get('product'));
+        const quantity = Number(form.get('quantity'));
+        const order = { id, customer: String(form.get('customer')).trim(), email: String(form.get('email')).trim(), details: `${quantity} × ${product.name} (${money(product.price * quantity)})`, status: 'received', createdAt: new Date().toISOString() };
         orders.push(order); saveOrders(orders);
         $('created-result').innerHTML = `<div class="card success"><strong>¡Pedido creado!</strong><p>Guarda este ID para consultarlo después:</p><div class="order-id">${order.id}</div><p class="message">Estado actual: ${statuses[order.status]}</p><button class="button" id="check-created" type="button">Consultar este pedido</button></div>`;
         $('check-created').addEventListener('click', () => { $('lookup-id').value = order.id; openPanel('lookup'); $('lookup-result').innerHTML = ''; $('lookup-form').requestSubmit(); });

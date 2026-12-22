@@ -1,10 +1,11 @@
-# Casa Bruma · tienda de demostración
+# Casa Bruma · tienda de café
 
 Tienda de café de especialidad para la práctica final de AWS. La experiencia completa está en `index.html`, por lo que se puede publicar como un sitio estático en Amazon S3 sin instalar dependencias ni compilar el proyecto.
 
 ## Qué incluye
 
-- Formulario para crear un pedido con nombre, correo y detalle del café solicitado.
+- Catálogo consultable con cuatro cafés de prueba y sus precios.
+- Formulario para crear un pedido con nombre, correo, producto y cantidad.
 - Generación y presentación de un ID para cada pedido.
 - Consulta por ID y actualización del estado del pedido.
 - Diseño adaptable a móvil y escritorio.
@@ -29,7 +30,7 @@ El alojamiento web estático directo de S3 sirve contenido público. Para limita
 
 Prepara capturas o una grabación que muestre:
 
-1. La tienda abierta desde su URL pública de AWS.
+1. La tienda abierta desde su URL pública de AWS y el catálogo de productos.
 2. Un pedido creado y su número.
 3. La consulta del pedido y un cambio de estado.
 4. El objeto `index.html` dentro del bucket S3 y la configuración de alojamiento utilizada.
