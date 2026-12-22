@@ -1,39 +1,17 @@
-# Casa Bruma · tienda de café
+# Casa Bruma — Coffee Shop
 
-Tienda de café de especialidad para la práctica final de AWS. La experiencia completa está en `index.html`, por lo que se puede publicar como un sitio estático en Amazon S3 sin instalar dependencias ni compilar el proyecto.
+Casa Bruma is a small coffee shop website created as a project for Next Digital's AWS course. The page is built as a single `index.html` file with embedded CSS and JavaScript.
 
-## Qué incluye
+## Website features
 
-- Catálogo consultable con cuatro cafés de prueba y sus precios.
-- Formulario para crear un pedido con nombre, correo, producto y cantidad.
-- Generación y presentación de un ID para cada pedido.
-- Consulta por ID y actualización del estado del pedido.
-- Diseño adaptable a móvil y escritorio.
+- Browse a sample catalog of four coffees and their prices.
+- Place an order by entering a name, email address, product, and quantity.
+- Receive a unique order ID after submitting an order.
+- Look up an order by ID and change its status.
+- Use the responsive interface on desktop or mobile screens.
 
-## Probar en local
+## Run locally
 
-Abre `index.html` en un navegador moderno. También puedes servir la carpeta con cualquier servidor estático. No se requiere `npm install`.
+Open `index.html` in a modern web browser. No packages or build tools are required.
 
-Los pedidos se guardan en `localStorage` del navegador. Se conservan al recargar esa página en el mismo navegador, pero no se sincronizan entre dispositivos ni usuarios. El cambio de estado es una simulación sin autenticación. No hay backend, base de datos ni procesamiento de pagos; usa datos de prueba.
-
-## Publicar en Amazon S3
-
-1. Crea un bucket S3 en la región que vayas a utilizar y elige un nombre globalmente único.
-2. En las propiedades del bucket, activa el alojamiento de sitio web estático y define `index.html` como documento de índice.
-3. Sube `index.html` a la raíz del bucket. Es el único archivo que necesita el sitio.
-4. Configura el acceso de lectura que requiera el método de publicación elegido y copia la URL del endpoint de sitio web estático.
-5. Abre esa URL y prueba añadir productos, crear un pedido, consultarlo y cambiar su estado.
-
-El alojamiento web estático directo de S3 sirve contenido público. Para limitar el acceso o usar HTTPS con un dominio propio, se puede distribuir el bucket mediante CloudFront y mantener el bucket privado. Revisa los permisos antes de publicar y no guardes secretos en el HTML.
-
-## Evidencia para la entrega
-
-Prepara capturas o una grabación que muestre:
-
-1. La tienda abierta desde su URL pública de AWS y el catálogo de productos.
-2. Un pedido creado y su número.
-3. La consulta del pedido y un cambio de estado.
-4. El objeto `index.html` dentro del bucket S3 y la configuración de alojamiento utilizada.
-5. El repositorio de GitHub con el código.
-
-Indica en la demo que los pedidos son locales y simulados. Si se pidiera persistencia compartida real, haría falta ampliar el proyecto con una API y almacenamiento de servidor.
+Orders are stored in the browser's `localStorage`. They remain available in that browser after a reload, but are not shared across browsers or devices. This project has no backend, shared database, authentication, or payment processing. Use sample information when trying the order flow.
